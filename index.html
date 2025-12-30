@@ -3,418 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charter Insights | Data Consulting for Retail & Breweries</title>
+    <title>Chartr Consulting | From Intuition to Certainty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS STYLES --- */
         :root {
-            --primary: #0f172a; /* Deep Navy */
-            --accent: #3b82f6;  /* Bright Blue */
-            --gold: #d97706;    /* Gold */
-            --light: #f8fafc;   /* Off-white background */
-            --text: #334155;    /* Dark Slate Text */
-            --white: #ffffff;
+            --orange: #E45D18;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #F4F4F4;
+            --border: #E0E0E0;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        html { scroll-behavior: smooth; }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background-color: var(--light);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--black); background-color: var(--white); }
 
-        /* Container */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--white);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-btn {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 0.5rem 1.2rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.3s;
-        }
-
-        .nav-btn:hover {
-            background-color: #1e293b;
-        }
+        /* Navigation */
+        nav { padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: white; z-index: 1000; }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        
+        .logo-img { height: 55px; width: auto; display: block; }
+        
+        .nav-links a { text-decoration: none; color: var(--black); margin-left: 2rem; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--orange); }
 
         /* Hero Section */
-        .hero {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 5rem 0;
-            text-align: center;
-        }
+        header { padding: 80px 5%; text-align: center; }
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        h1 span { color: var(--orange); }
+        .hero-subtext { font-size: 1.2rem; max-width: 750px; margin: 0 auto 2.5rem; color: #444; }
+        
+        .btn { background: var(--orange); color: white; padding: 1.2rem 2.5rem; text-decoration: none; border-radius: 4px; font-weight: 700; display: inline-block; transition: background 0.3s, transform 0.2s; border: none; cursor: pointer; text-align: center; }
+        .btn:hover { background: #c64e14; transform: translateY(-2px); }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
+        /* Analogy Section */
+        .analogy { padding: 80px 5%; background: var(--black); color: white; margin: 40px 0; }
+        .analogy-header { text-align: center; margin-bottom: 50px; }
+        .analogy-header h2 { font-size: 2.5rem; color: var(--orange); }
+        .analogy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto; }
+        .analogy-card { padding: 40px; border-radius: 8px; background: #222; border-left: 4px solid var(--orange); }
+        .analogy-card h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--white); }
+        .analogy-card p { font-size: 1.1rem; color: #ccc; }
+        .gps-card { border-left-color: var(--white); background: #2a2a2a; }
 
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            color: #cbd5e1;
-        }
-
-        .hero-btn {
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 1rem 2rem;
-            font-size: 1.1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: bold;
-        }
-
-        .hero-btn:hover {
-            background-color: #2563eb;
-        }
-
-        /* Value Props */
-        .features {
-            padding: 4rem 0;
-            background-color: var(--white);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .feature-card {
-            padding: 1.5rem;
-            border-radius: 8px;
-            background: var(--light);
-            border: 1px solid #e2e8f0;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
-
-        /* Target Audience */
-        .audience {
-            padding: 3rem 0;
-            text-align: center;
-            background-color: #eef2ff;
-        }
-
-        /* Pricing */
-        .pricing {
-            padding: 5rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .price-card {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .price-card.featured {
-            border: 2px solid var(--accent);
-            position: relative;
-        }
-
-        .popular-tag {
-            background: var(--accent);
-            color: white;
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .tier-name {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        .price {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin: 1rem 0;
-            color: var(--text);
-        }
-
-        .price span {
-            font-size: 1rem;
-            font-weight: 400;
-            color: #64748b;
-        }
-
-        .features-list {
-            list-style: none;
-            margin: 1.5rem 0;
-            flex-grow: 1;
-        }
-
-        .features-list li {
-            margin-bottom: 0.8rem;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .features-list li::before {
-            content: "✓";
-            color: var(--accent);
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .setup-fee {
-            font-size: 0.9rem;
-            color: #64748b;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        /* Contact Section */
-        footer {
-            background: var(--primary);
-            color: #cbd5e1;
-            padding: 4rem 0;
-            text-align: center;
-        }
-
-        .contact-box {
-            background-color: rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 12px;
-            max-width: 600px;
+        /* Features Section: 2x3 Grid */
+        .features { padding: 80px 5%; background: var(--gray); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .feature-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            max-width: 1200px;
             margin: 0 auto;
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
+        .feature-card { background: white; padding: 35px; border-radius: 4px; border-bottom: 4px solid var(--orange); transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-card h3 { margin-bottom: 15px; font-size: 1.25rem; }
+        .feature-card p { font-size: 0.95rem; color: #555; }
 
-        .contact-box h2 {
-            color: var(--white);
-            margin-bottom: 1rem;
-        }
+        /* Pricing Section */
+        .pricing { padding: 80px 5%; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .price-card { border: 1px solid var(--border); padding: 40px; border-radius: 8px; display: flex; flex-direction: column; transition: box-shadow 0.3s; }
+        .price-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .price-card.popular { border: 2px solid var(--orange); position: relative; background: #fffbf9; }
+        .popular-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--orange); color: white; padding: 4px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .price-card h3 { font-size: 1.4rem; margin-bottom: 5px; color: var(--black); }
+        .price-desc { font-size: 0.9rem; color: #666; margin-bottom: 20px; line-height: 1.4; }
+        .price { font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; }
+        .price span { font-size: 1rem; color: #666; }
+        .price-list { list-style: none; margin-bottom: 30px; flex-grow: 1; }
+        .price-list li { margin-bottom: 12px; font-size: 0.95rem; padding-left: 25px; position: relative; }
+        .price-list li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: bold; }
+        .tier-include { font-weight: 700; color: var(--orange); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 15px; display: block; }
 
-        .contact-details {
-            margin: 2rem 0;
-            font-size: 1.1rem;
-            line-height: 2;
-        }
-        
-        .contact-details a {
-            color: var(--accent);
-            text-decoration: none;
-        }
+        /* Founding Member Offer */
+        .offer-banner { background: var(--orange); color: white; padding: 80px 5%; text-align: center; }
+        .offer-banner h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .btn-alt { background: white; color: var(--orange); }
+        .btn-alt:hover { background: var(--gray); color: var(--orange); }
 
-        .form-btn {
-            background-color: var(--gold);
-            color: var(--white);
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            display: inline-block;
-            margin-top: 1rem;
-        }
-        
-        .form-btn:hover {
-            background-color: #b45309;
-        }
+        /* New Contact Section Styling */
+        .contact-section { padding: 80px 5%; background-color: white; text-align: center; border-top: 1px solid var(--border); }
+        .contact-container { max-width: 600px; margin: 0 auto; }
+        .contact-info { margin-top: 30px; font-size: 1.1rem; }
+        .contact-info p { margin-bottom: 10px; }
+        .contact-info a { color: var(--orange); text-decoration: none; font-weight: 600; }
+        .contact-info a:hover { text-decoration: underline; }
 
-        /* Mobile Adjustments */
+        footer { padding: 40px 5%; text-align: center; border-top: 1px solid var(--border); color: #777; font-size: 0.9rem; }
+
+        @media (max-width: 1024px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .pricing-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            .feature-grid, .analogy-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">Charter Insights</a>
-                <a href="#contact" class="nav-btn">Contact Us</a>
-            </nav>
+    <nav>
+        <a href="#" class="logo-container">
+            <img src="Logo 1.jpg" alt="Chartr Consulting Logo" class="logo-img">
+        </a>
+        <div class="nav-links">
+            <a href="#analogy">The GPS Method</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact" class="btn" style="padding: 0.6rem 1.2rem; margin-left: 20px; color: white;">Contact Me</a>
         </div>
+    </nav>
+
+    <header>
+        <h1>From <span>Intuition</span> to Certainty.</h1>
+        <p class="hero-subtext">We empower small business owners to move from "gut" feelings to genuinely data-driven decisions by clearing the operational fog of war.</p>
+        <a href="#pricing" class="btn">View Our Strategy Tiers</a>
     </header>
 
-    <section class="hero">
-        <div class="container">
-            <h1>Turn Your Data Into Decisions</h1>
-            <p>
-                We help local specialty retailers and breweries move from decision-making by intuition to being genuinely data-driven. 
-                Secure integration. Tailored reports. Clear projections.
-            </p>
-            <a href="https://forms.gle/kxsz62GjCPNcyg8E8" class="hero-btn" target="_blank">Start Your Inquiry</a>
+    <section class="analogy" id="analogy">
+        <div class="analogy-header">
+            <h2>The GPS vs. Dashboard Analogy</h2>
         </div>
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Why Charter Insights?</h2>
-                <p>Stop guessing. Start knowing.</p>
+        <div class="analogy-grid">
+            <div class="analogy-card">
+                <h3>Your POS is a Dashboard</h3>
+                <p>It tells you how fast you are going right now: your daily sales and basic numbers. However, it does not tell you where to go.</p>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>🔒 Secure Integration</h3>
-                    <p>We connect directly to your Shopify, Square, or POS systems using encrypted, read-only pipelines. No messy spreadsheets.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>📈 Tailored Insights</h3>
-                    <p>Every business is unique. We provide custom dashboards that highlight your specific profit drivers and hidden trends.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🔮 Future Projections</h3>
-                    <p>Don't just look back. We provide Year-Over-Year pace reports and seasonal forecasting so you can plan ahead.</p>
-                </div>
+            <div class="analogy-card gps-card">
+                <h3>Chartr is your GPS</h3>
+                <p>We look at the map, analyze the traffic and market trends, and tell you specifically which turn to take to reach your destination faster.</p>
             </div>
         </div>
     </section>
 
-    <section class="audience">
-        <div class="container">
-            <h2>Specialized For:</h2>
-            <p style="font-size: 1.2rem; font-weight: bold;">🍺 Local Breweries &nbsp;&nbsp;|&nbsp;&nbsp; 🧼 Niche Retail</p>
+    <section class="features" id="services">
+        <div class="section-header">
+            <h2>Clarity in Every Operation</h2>
+            <p>Six core pillars of operational intelligence.</p>
         </div>
-    </section>
-
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <div class="section-title">
-                <h2>Simple, Tiered Pricing</h2>
-                <p>All plans require a one-time <strong>$250 Data Integration & Setup Fee</strong>.</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Strategic Recommendations</h3>
+                <p>We provide specific, actionable advice to improve the bottom line, such as suggesting "rescue bundles" to move stagnant inventory.</p>
             </div>
-            
-            <div class="pricing-grid">
-                <div class="price-card">
-                    <div class="tier-name">Bronze</div>
-                    <div class="price">$99<span>/mo</span></div>
-                    <div class="setup-fee">+$250 One-time Setup</div>
-                    <ul class="features-list">
-                        <li>**Foundation & Reporting**</li>
-                        <li>Automated Monthly Reports</li>
-                        <li>Sales & Inventory Analysis</li>
-                        <li>Secure Data Hosting</li>
-                        <li>No Live Calls (Async)</li>
-                    </ul>
-                </div>
-
-                <div class="price-card featured">
-                    <div class="popular-tag">Most Popular</div>
-                    <div class="tier-name">Silver</div>
-                    <div class="price">$199<span>/mo</span></div>
-                    <div class="setup-fee">+$250 One-time Setup</div>
-                    <ul class="features-list">
-                        <li>**Growth & Forecasting**</li>
-                        <li>Includes all Bronze features</li>
-                        <li>Quarterly Review Video (Recorded)</li>
-                        <li>YOY Pace Reports</li>
-                        <li>Seasonal Projections</li>
-                        <li>Bi-Annual Deep Dive Report</li>
-                    </ul>
-                </div>
-
-                <div class="price-card">
-                    <div class="tier-name" style="color: var(--gold)">Gold</div>
-                    <div class="price">$399<span>/mo</span></div>
-                    <div class="setup-fee">+$250 One-time Setup</div>
-                    <ul class="features-list">
-                        <li>**Optimization & Strategy**</li>
-                        <li>Includes all Silver features</li>
-                        <li><strong>Monthly Live Strategy Call</strong></li>
-                        <li>Advanced Modeling (CLV, GMROI)</li>
-                        <li>Sales per Sq. Ft. Analysis</li>
-                        <li>Quarterly Deep Dive Report</li>
-                    </ul>
-                </div>
+            <div class="feature-card">
+                <h3>Inventory Velocity</h3>
+                <p>Identify "laggard" products that take up valuable shelf space and capital without moving or generating volume.</p>
             </div>
-            
-            <div style="text-align: center; margin-top: 3rem;">
-                <p>Interested in one of these plans? Use the contact form below.</p>
+            <div class="feature-card">
+                <h3>Labor Optimization</h3>
+                <p>Analyze transaction heat maps to know exactly when you are over or understaffed to optimize labor costs.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Zero Effort Setup</h3>
+                <p>Automated pipelines handle the technical work for you.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Comprehensive Security</h3>
+                <p>Data privacy is prioritized through NDAs and encrypted sharing via Google Workspace to protect your financial data.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Staff Performance</h3>
+                <p>Drill down to identify who sells the most at full price versus who relies on heavy discounting to move product.</p>
             </div>
         </div>
     </section>
 
-    <footer id="contact">
-        <div class="container">
-            <div class="contact-box">
-                <h2>Ready to become data-driven?</h2>
-                <p>To get started, please reach out to Kyle directly or fill out our inquiry form.</p>
-                
-                <div class="contact-details">
-                    <p><strong>Kyle Poteete</strong></p>
-                    <p><a href="mailto:kylep@charter-insights.com">kylep@charter-insights.com</a></p>
-                    <p>973.934.6399</p>
-                </div>
-
-                <a href="https://forms.gle/kxsz62GjCPNcyg8E8" class="form-btn" target="_blank">Fill Out Inquiry Form</a>
-            </div>
-            
-            <br><br>
-            <p style="font-size: 0.8rem; color: #64748b;">&copy; 2025 Charter Insights. All rights reserved.</p>
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>Simple, Strategy-Focused Pricing</h2>
+            <p>Professional analysis tailored to your business goals.</p>
         </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Detailed Performance Analysis</h3>
+                <p class="price-desc">The basic package where we present your historical data to you in a customizable and professional way.</p>
+                <div class="price">$99<span>/mo</span></div>
+                <ul class="price-list">
+                    <li><strong>Interactive Dashboard:</strong> Customizable views showing sales by category, top items, and pace</li>
+                    <li><strong>Monthly Executive Summary:</strong> A report summarizing sales and MoM/YoY performance</li>
+                    <li><strong>Historical Data focus:</strong> Get a clear view of exactly where your business stands</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+
+            <div class="price-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Analysis & Business Strategy</h3>
+                <p class="price-desc">True analysis through well thought out, human-made data analytics.</p>
+                <div class="price">$199<span>/mo</span></div>
+                <span class="tier-include">Includes everything in Tier 1</span>
+                <ul class="price-list">
+                    <li><strong>Chartr Insights:</strong> Specific insights spotted within your data, tailored to matter for your business</li>
+                    <li><strong>Trend Discussion:</strong> We track important trends over time so you know what to watch for</li>
+                    <li><strong>Strategic Outlook:</strong> Simple recommendations for specific categories or times of year</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Predictive Strategy & Goal Tracking</h3>
+                <p class="price-desc">Forecast the future and hit your goals through close partnership.</p>
+                <div class="price">$399<span>/mo</span></div>
+                <span class="tier-include">Includes everything in Tiers 1 and 2</span>
+                <ul class="price-list">
+                    <li><strong>Data-Backed Forecasting:</strong> Statistical models to forecast staffing needs and inventory peaks</li>
+                    <li><strong>Business Goal Setting:</strong> Custom metrics to track your specific progress every month</li>
+                    <li><strong>Monthly Strategy Call:</strong> 1 hour voice or video call to bounce ideas and go in depth</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-banner">
+        <h2>Become a Founding Member</h2>
+        <p>Waived integration fees and <strong>three months of service for free</strong> for our early adopters.</p>
+        <br>
+        <a href="#contact" class="btn btn-alt">Claim Founding Member Discount</a>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="section-header">
+                <h2>Let's Clear the Fog</h2>
+                <p>Reach out today to see how data certainty can transform your operations.</p>
+            </div>
+            <div class="contact-info">
+                <h3>Kyle Poteete</h3>
+                <p>Phone: <a href="tel:9739346399">973.934.6399</a></p>
+                <p>Email: <a href="mailto:kylep@chartrconsulting.com">kylep@chartrconsulting.com</a></p>
+                <br>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform" 
+   target="_blank" 
+   class="btn" 
+   style="color: white !important;">
+   Fill Out Contact Form</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Chartr Consulting. Strategic operation through data certainty.</p>
     </footer>
 
 </body>
