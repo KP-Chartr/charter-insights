@@ -65,7 +65,7 @@
         .nav-container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 10px 20px; /* Reduced padding slightly to fit logo */
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -79,7 +79,7 @@
 
         /* LOGO IMAGE STYLING */
         .logo-img {
-            max-height: 50px; /* Keeps the navbar neat */
+            max-height: 50px;
             width: auto;
         }
 
@@ -153,25 +153,12 @@
         /* --- HOME TAB --- */
         .hero-section {
             background-color: var(--card-bg);
-            padding: 40px; /* Adjusted padding */
+            padding: 60px 40px;
             border-radius: 12px;
             box-shadow: var(--shadow);
             text-align: center;
             margin-bottom: 30px;
             border: 1px solid var(--border-color);
-            overflow: hidden; /* Ensures banner corners match radius */
-        }
-
-        /* BANNER IMAGE STYLING */
-        .hero-banner-img {
-            width: 100%;
-            max-width: 800px; /* Prevents it from getting too huge on large screens */
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
         }
 
         .hero-title {
@@ -493,9 +480,6 @@
             .hero-title {
                 font-size: 2rem;
             }
-            .hero-banner-img {
-                width: 100%;
-            }
         }
     </style>
 </head>
@@ -519,8 +503,6 @@
     <main>
         <section id="home" class="tab-content active">
             <div class="hero-section">
-                <img src="bANNER.png" alt="Chartr Consulting Banner" class="hero-banner-img">
-                
                 <h1 class="hero-title">From Intuition to Certainty</h1>
                 <p class="hero-subtitle">Most small business owners have a "gold mine" of sales history sitting in their accounts. We turn that complex data into simple, clear decisions.</p>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="cta-button">Get Chartrd & Claim Discount</a>
