@@ -4,236 +4,798 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chartr Consulting | From Intuition to Certainty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS VARIABLES & THEME CONFIG --- */
+        /* ============================================
+           CSS VARIABLES
+           ============================================ */
         :root {
-            /* Brand Colors */
-            --brand-orange: #D65A18;
-            --brand-black: #000000;
-            
-            /* Light Mode Default Variables */
-            --page-bg: #f4f4f4;
-            --card-bg: #ffffff;
-            --text-main: #333333;
-            --text-muted: #666666;
-            --border-color: #eeeeee;
-            --nav-bg: #ffffff;
-            --shadow: 0 4px 6px rgba(0,0,0,0.1);
-            --security-bg: #e8f5e9;
-            --security-text: #2e7d32;
+            --orange: #D65A18;
+            --orange-light: #E8763A;
+            --orange-glow: rgba(214, 90, 24, 0.15);
+            --orange-glow-strong: rgba(214, 90, 24, 0.25);
+
+            /* Light mode */
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F2F0EC;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-tertiary: #888888;
+            --border: rgba(0,0,0,0.08);
+            --border-strong: rgba(0,0,0,0.12);
+            --nav-bg: rgba(250, 250, 248, 0.85);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+            --grain-opacity: 0.03;
+            --security-bg: #EBF5EC;
+            --security-border: #B8D9BA;
+            --security-text: #2D6E31;
+            --case-outcome-bg: #F2F0EC;
         }
 
-        /* Dark Mode Overrides */
         body.dark-mode {
-            --page-bg: #121212;
-            --card-bg: #1e1e1e;
-            --text-main: #ffffff;
-            --text-muted: #b0b0b0;
-            --border-color: #333333;
-            --nav-bg: #1e1e1e;
-            --shadow: 0 4px 6px rgba(0,0,0,0.5);
-            --security-bg: #1b3320;
-            --security-text: #81c784;
+            --bg-primary: #0F0F0F;
+            --bg-secondary: #1A1A1A;
+            --bg-tertiary: #242424;
+            --text-primary: #F0EDE8;
+            --text-secondary: #A8A39C;
+            --text-tertiary: #6B6762;
+            --border: rgba(255,255,255,0.06);
+            --border-strong: rgba(255,255,255,0.1);
+            --nav-bg: rgba(15, 15, 15, 0.85);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
+            --grain-opacity: 0.04;
+            --security-bg: rgba(45, 110, 49, 0.1);
+            --security-border: rgba(45, 110, 49, 0.3);
+            --security-text: #81C784;
+            --case-outcome-bg: #242424;
         }
 
-        * {
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
 
         body {
-            background-color: var(--page-bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
         }
 
-        /* --- NAVIGATION --- */
-        header {
-            background-color: var(--nav-bg);
-            box-shadow: var(--shadow);
-            position: sticky;
+        /* Film grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: var(--grain-opacity);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ============================================
+           SCROLL REVEAL
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
         }
 
-        .nav-container {
-            max-width: 1100px;
+        .nav-inner {
+            max-width: 1140px;
             margin: 0 auto;
-            padding: 10px 20px;
+            padding: 0 24px;
+            height: 68px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
         }
 
         .logo-img {
-            max-height: 50px;
+            height: 40px;
             width: auto;
+            display: block;
         }
 
         .nav-links {
             display: flex;
-            gap: 15px;
             align-items: center;
-            flex-wrap: wrap;
+            gap: 4px;
         }
 
-        .nav-btn {
+        .nav-link {
             background: none;
             border: none;
-            font-size: 1rem;
-            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 6px;
             cursor: pointer;
-            color: var(--text-main);
-            padding: 8px 15px;
-            border-radius: 5px;
             transition: all 0.2s ease;
+            letter-spacing: 0.01em;
+            text-decoration: none;
         }
 
-        .nav-btn:hover {
-            color: var(--brand-orange);
-            background-color: rgba(214, 90, 24, 0.1);
-        }
-
-        .nav-btn.active {
-            background-color: var(--brand-orange);
-            color: #ffffff;
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--orange-glow);
         }
 
         .theme-toggle {
             background: none;
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 8px 12px;
-            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 1.2rem;
-            margin-left: 10px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            transition: all 0.2s ease;
         }
-        
+
         .theme-toggle:hover {
-            border-color: var(--brand-orange);
-            color: var(--brand-orange);
+            border-color: var(--orange);
+            color: var(--orange);
         }
 
-        /* --- MAIN CONTENT AREA --- */
-        main {
-            flex: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 40px 20px;
-        }
-
-        .tab-content {
+        /* Mobile hamburger */
+        .hamburger {
             display: none;
-            animation: fadeIn 0.5s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text-primary);
         }
 
-        .tab-content.active {
-            display: block;
+        .hamburger svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        /* --- HOME TAB --- */
-        .hero-section {
-            background-color: var(--card-bg);
-            padding: 60px 40px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            margin-bottom: 30px;
-            border: 1px solid var(--border-color);
+        section {
+            padding: 100px 0;
         }
 
-        .hero-title {
-            font-size: 2.5rem;
-            color: var(--text-main);
-            margin-bottom: 15px;
+        .section-label {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            background: var(--orange-glow);
+            border-radius: 20px;
         }
 
-        .hero-subtitle {
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        #hero {
+            padding: 160px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--orange-glow-strong) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.08;
+            margin-bottom: 24px;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-content h1 em {
+            font-style: italic;
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .hero-content .lead {
             font-size: 1.2rem;
-            color: var(--text-main);
-            margin-bottom: 25px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            max-width: 580px;
         }
 
         .hero-audience {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            font-weight: 500;
-            letter-spacing: 0.02em;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-bottom: 36px;
+            font-weight: 400;
         }
 
-        .hero-audience span {
-            color: var(--brand-orange);
+        .hero-audience strong {
+            color: var(--text-secondary);
             font-weight: 600;
         }
 
-        .cta-button {
-            display: inline-block;
-            background-color: var(--brand-orange);
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            transition: transform 0.2s;
-            box-shadow: 0 4px 10px rgba(214, 90, 24, 0.3);
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--orange);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 10px;
             border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(214, 90, 24, 0.3);
+            letter-spacing: 0.01em;
+            text-decoration: none;
         }
 
-        .cta-button:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
-            background-color: #b5490f;
+            box-shadow: 0 8px 28px rgba(214, 90, 24, 0.35);
+            background: var(--orange-light);
         }
 
-        .concept-grid {
+        .btn-primary .arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        /* ============================================
+           TRUST BAR
+           ============================================ */
+        .trust-bar {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .trust-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+
+        /* ============================================
+           HOW IT WORKS
+           ============================================ */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px 28px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--orange-glow-strong);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .step-num {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--orange);
+            opacity: 0.2;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.925rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================================
+           COMPARISON
+           ============================================ */
+        .compare-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .compare-card {
+            padding: 40px 32px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .compare-card.theirs {
+            background: var(--bg-secondary);
+        }
+
+        .compare-card.ours {
+            background: var(--bg-secondary);
+            border-color: var(--orange);
+            box-shadow: 0 0 0 1px var(--orange), var(--shadow-md);
+        }
+
+        .compare-card.ours::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--orange);
+        }
+
+        .compare-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .compare-card.ours .compare-label {
+            color: var(--orange);
+        }
+
+        .compare-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+        }
+
+        .compare-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CASE STUDY
+           ============================================ */
+        #case-study {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
             margin-top: 40px;
+            align-items: start;
         }
 
-        .concept-card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            border-left: 5px solid var(--brand-orange);
-            box-shadow: var(--shadow);
-            border-top: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
+        .case-narrative h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
         }
 
-        /* --- DASHBOARD TAB --- */
-        .dashboard-container {
-            background: var(--card-bg);
-            padding: 30px;
+        .case-narrative h3 em {
+            font-style: italic;
+            color: var(--orange);
+        }
+
+        .case-block {
+            margin-bottom: 20px;
+        }
+
+        .case-block-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 6px;
+        }
+
+        .case-block p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .case-block-label.chartr {
+            color: var(--orange);
+        }
+
+        .case-outcome {
+            background: var(--case-outcome-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .case-outcome h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .outcome-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .outcome-item:last-child { margin-bottom: 0; }
+
+        .outcome-check {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--orange-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .outcome-highlight {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        /* ============================================
+           ABOUT
+           ============================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            gap: 48px;
+            margin-top: 40px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+        }
+
+        .outcomes-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .outcomes-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+        }
+
+        .outcome-pill {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0 6px 8px 0;
+            transition: all 0.2s ease;
+        }
+
+        .outcome-pill:hover {
+            border-color: var(--orange);
+            background: var(--orange-glow);
+        }
+
+        /* ============================================
+           PRICING
+           ============================================ */
+        .founder-banner {
+            background: var(--bg-secondary);
+            border: 1px solid var(--orange);
             border-radius: 12px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-            text-align: center;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .founder-banner .badge {
+            background: var(--orange);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            letter-spacing: 0.03em;
+        }
+
+        .founder-banner p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .founder-banner strong {
+            color: var(--text-primary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .price-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .price-card.popular {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 1px var(--orange), var(--shadow-md);
+        }
+
+        .price-card.popular::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--orange);
+            border-radius: 14px 14px 0 0;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--orange);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .tier-best-for {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 14px;
+        }
+
+        .tier-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .price-amount {
+            font-family: 'Fraunces', serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--orange);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .price-amount span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-tertiary);
+        }
+
+        .tier-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 28px;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: "\2713";
+            color: var(--orange);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .features-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           DASHBOARD SAMPLE
+           ============================================ */
+        #dashboard {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .iframe-wrapper {
@@ -241,681 +803,624 @@
             overflow: hidden;
             width: 100%;
             padding-top: 56.25%;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            margin-top: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-top: 32px;
+            box-shadow: var(--shadow-lg);
         }
 
         .iframe-wrapper iframe {
             position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
+            top: 0; left: 0;
             width: 100%;
             height: 100%;
+            border: none;
         }
 
-        /* --- PROCESS SECTION --- */
-        .process-section {
-            margin-top: 50px;
-            text-align: center;
-        }
-        
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .step-card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-        }
-
-        .step-number {
-            background: var(--brand-orange);
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px auto;
-            font-weight: bold;
-        }
-
-        /* --- CASE STUDY SECTION --- */
-        .case-study-box {
-            background: var(--card-bg);
-            margin-top: 50px;
-            padding: 40px;
-            border-radius: 12px;
-            border: 1px solid var(--brand-orange);
-            position: relative;
-            box-shadow: var(--shadow);
-        }
-
-        .case-tag {
-            background: var(--brand-orange);
-            color: white;
-            position: absolute;
-            top: -12px;
-            left: 40px;
-            padding: 5px 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-
-        .case-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 20px;
-        }
-
-        /* --- SECURITY SECTION --- */
-        .security-banner {
-            background-color: var(--security-bg);
-            color: var(--security-text);
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            text-align: left;
-            border: 1px solid var(--security-text);
-        }
-
-        .lock-icon {
-            font-size: 2rem;
-        }
-
-        /* --- FAQ SECTION --- */
-        .faq-section {
-            margin-top: 50px;
-        }
-
-        .faq-section h2 {
-            text-align: center;
-            margin-bottom: 25px;
+        /* ============================================
+           FAQ
+           ============================================ */
+        .faq-list {
+            max-width: 720px;
+            margin: 40px auto 0;
         }
 
         .faq-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
+            border-bottom: 1px solid var(--border);
         }
 
         .faq-question {
             width: 100%;
             background: none;
             border: none;
-            padding: 20px 25px;
+            padding: 22px 0;
             text-align: left;
+            font-family: 'DM Sans', sans-serif;
             font-size: 1rem;
             font-weight: 600;
-            color: var(--text-main);
+            color: var(--text-primary);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: color 0.2s;
+            gap: 16px;
+            transition: color 0.2s ease;
         }
 
-        .faq-question:hover {
-            color: var(--brand-orange);
-        }
+        .faq-question:hover { color: var(--orange); }
 
-        .faq-arrow {
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
             font-size: 0.8rem;
-            transition: transform 0.3s ease;
-            color: var(--brand-orange);
+            color: var(--text-tertiary);
+            transition: all 0.3s ease;
         }
 
-        .faq-item.open .faq-arrow {
-            transform: rotate(180deg);
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: var(--orange);
+            border-color: var(--orange);
         }
 
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 25px;
-            color: var(--text-muted);
+            transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 0;
+            color: var(--text-secondary);
             font-size: 0.95rem;
             line-height: 1.7;
         }
 
         .faq-item.open .faq-answer {
             max-height: 300px;
-            padding: 0 25px 20px 25px;
+            padding: 0 0 22px;
         }
 
-        /* --- SERVICES & PRICING TAB --- */
-        .pricing-grid {
+        /* ============================================
+           CONTACT
+           ============================================ */
+        .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 40px;
+            align-items: center;
         }
 
-        .price-card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-color);
-            position: relative;
-        }
-
-        .price-card.popular {
-            border: 2px solid var(--brand-orange);
-            transform: scale(1.02);
-            z-index: 10;
-        }
-
-        .popular-tag {
-            background-color: var(--brand-orange);
-            color: white;
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .tier-name {
+        .contact-info h3 {
             font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: var(--text-main);
+            margin-bottom: 8px;
         }
 
-        .tier-best-for {
-            font-size: 0.8rem;
-            color: var(--brand-orange);
-            font-weight: 600;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
         }
 
-        .price {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--brand-orange);
-            margin-bottom: 20px;
-        }
-        
-        .price span {
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
             font-size: 1rem;
-            color: var(--text-muted);
-            font-weight: 400;
         }
 
-        .tier-desc {
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
+        .contact-detail .icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
         }
 
-        .features-list {
-            list-style: none;
-            margin-bottom: 30px;
-            flex-grow: 1;
+        .contact-detail a, .contact-detail span {
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
-        .features-list li {
+        .contact-detail a:hover { color: var(--orange); }
+
+        .contact-cta {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.75rem;
             margin-bottom: 12px;
-            padding-left: 25px;
-            position: relative;
-            color: var(--text-main);
         }
 
-        .features-list li::before {
-            content: "✓";
-            color: var(--brand-orange);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
+        .contact-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
         }
 
-        .founder-banner {
-            background-color: #1a1a1a;
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            text-align: center;
-            border: 1px solid var(--brand-orange);
-        }
-
-        /* --- ABOUT TAB --- */
-        .about-container {
-            background: var(--card-bg);
-            padding: 40px;
+        /* ============================================
+           SECURITY BANNER
+           ============================================ */
+        .security-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--security-bg);
+            border: 1px solid var(--security-border);
+            color: var(--security-text);
+            padding: 18px 24px;
             border-radius: 12px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
+            margin-top: 48px;
         }
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 40px;
+        .security-bar .lock {
+            font-size: 1.5rem;
+            flex-shrink: 0;
         }
 
-        .bio-text h2 {
-            margin-bottom: 20px;
-            color: var(--brand-orange);
-        }
-
-        .skills-box h3 {
-            color: var(--text-main);
-        }
-
-        .metrics-pill {
-            display: inline-block;
-            background: var(--page-bg);
-            color: var(--text-main);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin: 5px 5px 5px 0;
+        .security-bar h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
-            border: 1px solid var(--border-color);
+            margin-bottom: 2px;
         }
 
-        /* --- CONTACT TAB --- */
-        .contact-box {
-            text-align: center;
-            background: var(--card-bg);
-            padding: 50px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            max-width: 700px;
-            margin: 0 auto;
-            border: 1px solid var(--border-color);
+        .security-bar p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            line-height: 1.5;
         }
 
-        .contact-details {
-            margin: 30px 0;
-            font-size: 1.2rem;
-            color: var(--text-main);
-        }
-        
-        .contact-details a {
-            color: var(--brand-orange);
-            text-decoration: none;
-        }
-
-        /* --- FOOTER --- */
+        /* ============================================
+           FOOTER
+           ============================================ */
         footer {
-            background-color: #1a1a1a;
-            color: #888;
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
             text-align: center;
-            padding: 20px;
-            margin-top: auto;
-            border-top: 1px solid #333;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
         }
 
-        /* --- RESPONSIVE --- */
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 900px) {
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+            .price-card.popular { box-shadow: 0 0 0 1px var(--orange); }
+        }
+
         @media (max-width: 768px) {
-            .nav-container {
+            section { padding: 72px 0; }
+            #hero { padding: 120px 0 80px; }
+
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
                 flex-direction: column;
-                gap: 15px;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: var(--nav-bg);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border);
+                padding: 16px 24px;
+                gap: 4px;
             }
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .concept-grid, .about-grid, .case-content, .process-steps {
+            .nav-links.open .nav-link { width: 100%; text-align: left; }
+            .hamburger { display: block; }
+
+            .steps-grid, .compare-grid, .about-grid, .case-grid, .contact-grid {
                 grid-template-columns: 1fr;
             }
-            .price-card.popular {
-                transform: scale(1);
+
+            .trust-bar {
+                flex-direction: column;
+                gap: 20px;
             }
-            .hero-title {
-                font-size: 2rem;
+
+            .founder-banner {
+                flex-direction: column;
+                text-align: center;
             }
+
+            .hero-content h1 { font-size: 2.25rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="#" class="logo" onclick="switchTab('home')">
+    <!-- ==================== NAV ==================== -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#hero">
                 <img src="lOGO1.png" alt="Chartr Consulting" class="logo-img">
             </a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <div class="nav-links">
-                <button class="nav-btn active" onclick="switchTab('home')">Home</button>
-                <button class="nav-btn" onclick="switchTab('about')">About Me</button>
-                <button class="nav-btn" onclick="switchTab('services')">Services & Pricing</button>
-                <button class="nav-btn" onclick="switchTab('dashboard')">Sample Dashboard</button>
-                <button class="nav-btn" onclick="switchTab('contact')">Contact</button>
-                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">◑</button>
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#dashboard" class="nav-link">Sample</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">&#9684;</button>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <main>
-        <!-- ===================== HOME TAB ===================== -->
-        <section id="home" class="tab-content active">
-            <div class="hero-section">
-                <h1 class="hero-title">Stop Guessing. Start Growing.</h1>
-                <p class="hero-subtitle">You're sitting on months of sales data that could tell you exactly what to stock, what to cut, and where your next dollar of profit is hiding. We find it for you.</p>
-                <p class="hero-audience">Built for <span>craft beverage producers</span>, <span>specialty retailers</span>, and <span>agritourism destinations</span> in the NY / NJ area.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="cta-button">Get Chartrd &mdash; First 3 Months Free</a>
+    <!-- ==================== HERO ==================== -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Stop Guessing.<br>Start <em>Growing.</em></h1>
+                <p class="lead">You're sitting on months of sales data that could tell you exactly what to stock, what to cut, and where your next dollar of profit is hiding. We find it for you.</p>
+                <p class="hero-audience">Built for <strong>craft beverage producers</strong>, <strong>specialty retailers</strong>, and <strong>agritourism destinations</strong> across NY / NJ / CT.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="btn-primary">Get Chartrd &mdash; First 3 Months Free <span class="arrow">&rarr;</span></a>
             </div>
 
-            <div class="security-banner">
-                <div class="lock-icon">🔒</div>
+            <div class="trust-bar reveal reveal-delay-2">
+                <div class="trust-item">
+                    <div class="trust-icon">&#128274;</div>
+                    <span>No passwords or logins required</span>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">&#128202;</div>
+                    <span>Works with Square, Clover, Shopify &amp; more</span>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">&#128205;</div>
+                    <span>Local to Sussex &amp; Orange County</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">How It Works</span>
+                <h2 class="section-title">Three steps. No complexity.</h2>
+                <p class="section-subtitle">We handle the analysis so you can focus on running your business.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card reveal reveal-delay-1">
+                    <div class="step-num">01</div>
+                    <h3>Export</h3>
+                    <p>Send us a simple export file from your POS. No technical skills needed &mdash; we'll walk you through it.</p>
+                </div>
+                <div class="step-card reveal reveal-delay-2">
+                    <div class="step-num">02</div>
+                    <h3>Analyze</h3>
+                    <p>We dig into your data to find hidden trends, dead inventory, and untapped opportunities.</p>
+                </div>
+                <div class="step-card reveal reveal-delay-3">
+                    <div class="step-num">03</div>
+                    <h3>Optimize</h3>
+                    <p>You get a clear monthly roadmap with specific moves to make. No jargon, just actions.</p>
+                </div>
+            </div>
+
+            <div class="compare-grid">
+                <div class="compare-card theirs reveal">
+                    <div class="compare-label">Your POS Dashboard</div>
+                    <h3>The Speedometer</h3>
+                    <p>Your Square, Clover, or Shopify account tells you how fast you're going right now. Basic numbers, but no direction.</p>
+                </div>
+                <div class="compare-card ours reveal reveal-delay-1">
+                    <div class="compare-label">Chartr</div>
+                    <h3>The GPS</h3>
+                    <p>We analyze the full map, spot patterns, and tell you specifically which turn to take to reach your destination faster. We clear the operational fog of war.</p>
+                </div>
+            </div>
+
+            <div class="security-bar reveal">
+                <div class="lock">&#128274;</div>
                 <div>
-                    <h3 style="margin-bottom: 5px;">100% Secure. No Passwords Required.</h3>
-                    <p style="font-size: 0.95rem;">We work with exported data files (CSV/Excel). We never ask for your login credentials, bank access, or passwords. You stay in control.</p>
+                    <h4>100% Secure. No Passwords Required.</h4>
+                    <p>We work with exported data files (CSV/Excel). We never ask for your login credentials, bank access, or passwords. You stay in control.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="process-section">
-                <h2>How It Works</h2>
-                <div class="process-steps">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <h3>Export</h3>
-                        <p style="margin-top: 10px; font-size: 0.9rem;">You send us a simple export file from your POS (Square, Clover, Shopify). No technical skills needed.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <h3>Analyze</h3>
-                        <p style="margin-top: 10px; font-size: 0.9rem;">We dig into your data to find hidden trends, dead inventory, and untapped opportunities.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <h3>Optimize</h3>
-                        <p style="margin-top: 10px; font-size: 0.9rem;">You get a clear monthly roadmap with specific moves to make. No jargon, just actions.</p>
-                    </div>
-                </div>
+    <!-- ==================== CASE STUDY ==================== -->
+    <section id="case-study">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Real World Results</span>
+                <h2 class="section-title">The &ldquo;Spice Rescue&rdquo;</h2>
             </div>
 
-            <div class="concept-grid">
-                <div class="concept-card">
-                    <h3>The Dashboard (Your POS)</h3>
-                    <p style="margin-top: 10px;">Your Square, Clover, or Shopify account tells you how fast you're going right now. It gives you basic numbers, but it doesn't tell you where to go.</p>
-                </div>
-                <div class="concept-card">
-                    <h3>The GPS (Chartr)</h3>
-                    <p style="margin-top: 10px;">We look at the map, analyze the trends, and tell you specifically which turn to take to reach your destination faster. We clear the operational fog of war.</p>
-                </div>
-            </div>
-
-            <div class="case-study-box">
-                <div class="case-tag">Real World Results</div>
-                <h3>Case Study: The "Spice Rescue"</h3>
-                <div class="case-content">
-                    <div>
-                        <p><strong>The Problem:</strong> A specialty retailer's spice sales were dropping (-17% YoY) while inventory piled up on the shelves.</p>
-                        <br>
-                        <p><strong>The Old Way:</strong> The owner planned to discount the spices to clear them out, which would have killed their profit margin.</p>
-                        <br>
-                        <p><strong>The Chartr Way:</strong> We identified a hidden trend in "Gift" purchases. We recommended creating a "Kitchen Essentials" bundle, pairing the slow spices with high-performing gift items.</p>
+            <div class="case-grid">
+                <div class="case-narrative reveal">
+                    <div class="case-block">
+                        <div class="case-block-label">The Problem</div>
+                        <p>A specialty retailer's spice sales were dropping (&minus;17% YoY) while inventory piled up on the shelves.</p>
                     </div>
-                    <div style="background: var(--page-bg); padding: 20px; border-radius: 8px;">
-                        <h4>The Outcome</h4>
-                        <br>
-                        <ul>
-                            <li style="list-style: none; margin-bottom: 10px;">✅ Inventory Cleared &mdash; No Markdowns</li>
-                            <li style="list-style: none; margin-bottom: 10px;">✅ Margins Protected at Full Price</li>
-                            <li style="list-style: none;">✅ <span style="color: var(--brand-orange); font-weight: bold;">Average Order Value Increased 22%</span></li>
-                        </ul>
+                    <div class="case-block">
+                        <div class="case-block-label">The Old Way</div>
+                        <p>The owner planned to discount the spices to clear them out, which would have killed their profit margin.</p>
+                    </div>
+                    <div class="case-block">
+                        <div class="case-block-label chartr">The Chartr Way</div>
+                        <p>We identified a hidden trend in &ldquo;Gift&rdquo; purchases. We recommended creating a &ldquo;Kitchen Essentials&rdquo; bundle, pairing the slow spices with high-performing gift items.</p>
+                    </div>
+                </div>
+
+                <div class="case-outcome reveal reveal-delay-1">
+                    <h4>The Outcome</h4>
+                    <div class="outcome-item">
+                        <div class="outcome-check">&#10003;</div>
+                        <span>Inventory cleared &mdash; no markdowns</span>
+                    </div>
+                    <div class="outcome-item">
+                        <div class="outcome-check">&#10003;</div>
+                        <span>Margins protected at full price</span>
+                    </div>
+                    <div class="outcome-item">
+                        <div class="outcome-check">&#10003;</div>
+                        <span class="outcome-highlight">Average order value increased 22%</span>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- FAQ SECTION -->
-            <div class="faq-section">
-                <h2>Common Questions</h2>
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">About</span>
+                <h2 class="section-title">Hey, I'm Kyle.</h2>
+            </div>
 
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        What POS systems do you work with?
-                        <span class="faq-arrow">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        We work with Square, Clover, Shopify, Toast, and most other modern POS systems. If your system can export a CSV or Excel file, we can work with it. No API connections or passwords needed.
-                    </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>I spent years building business intelligence systems for mid-size and large companies. The tools were powerful, but they were always built for organizations with full-time analysts on staff.</p>
+                    <p>I launched <strong>Chartr Consulting</strong> because the businesses that need these insights most &mdash; craft breweries managing complex taproom and distribution data, specialty retailers juggling hundreds of SKUs, farm markets and agritourism destinations with wildly seasonal revenue &mdash; are the ones least likely to have them.</p>
+                    <p>We're based right here in Sussex County and work hands-on with owners across the NY/NJ/CT area. Every analysis is tailored to your specific operation, delivered in plain English, and built to help you make real decisions &mdash; not just look at charts.</p>
                 </div>
 
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        How long until I see results?
-                        <span class="faq-arrow">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        Your first insights report is delivered within the first week of onboarding. Most clients start making data-backed changes within the first month and see measurable impact by month two.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        I'm not technical at all. Is this for me?
-                        <span class="faq-arrow">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        Absolutely. You don't need any technical skills. We handle all the analysis. You just send us your data export (we'll walk you through how) and we deliver clear, plain-English recommendations.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        What makes Chartr different from just reading my POS dashboard?
-                        <span class="faq-arrow">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        Your POS dashboard shows you what happened. We tell you what to do about it. We connect patterns across your categories, seasons, and customer behavior to surface insights your dashboard can't — like which products to bundle, when to reorder, or where you're losing margin without realizing it.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        What does the "3 Months Free" offer include?
-                        <span class="faq-arrow">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        As a founding member, you get your first three months of service at no cost plus waived integration fees. There's no contract — if after three months the insights aren't driving value for your business, you walk away with nothing owed.
-                    </div>
+                <div class="outcomes-box reveal reveal-delay-1">
+                    <h3>What You Get</h3>
+                    <span class="outcome-pill">Know What to Reorder</span>
+                    <span class="outcome-pill">Spot Dead Inventory</span>
+                    <span class="outcome-pill">See Seasonal Trends Early</span>
+                    <span class="outcome-pill">Right-Size Staffing</span>
+                    <span class="outcome-pill">Track What's Actually Growing</span>
+                    <span class="outcome-pill">Monthly Action Plans</span>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===================== ABOUT TAB ===================== -->
-        <section id="about" class="tab-content">
-            <div class="about-container">
-                <div class="about-grid">
-                    <div class="bio-text">
-                        <h2>Hey, I'm Kyle.</h2>
-                        <p>I spent years building business intelligence systems for mid-size and large companies. The tools were powerful, but they were always built for organizations with full-time analysts on staff.</p>
-                        <br>
-                        <p>I launched <strong>Chartr Consulting</strong> because the businesses that need these insights most — craft breweries managing complex taproom and distribution data, specialty retailers juggling hundreds of SKUs, farm markets and agritourism destinations with wildly seasonal revenue — are the ones least likely to have them.</p>
-                        <br>
-                        <p>We're based right here in Sussex County and work hands-on with owners across the NY/NJ/CT area. Every analysis is tailored to your specific operation, delivered in plain English, and built to help you make real decisions — not just look at charts.</p>
-                    </div>
-                    <div class="skills-box">
-                        <h3>What You Get</h3>
-                        <br>
-                        <span class="metrics-pill">Know What to Reorder</span>
-                        <span class="metrics-pill">Spot Dead Inventory</span>
-                        <span class="metrics-pill">See Seasonal Trends Early</span>
-                        <span class="metrics-pill">Right-Size Staffing</span>
-                        <span class="metrics-pill">Track What's Actually Growing</span>
-                        <span class="metrics-pill">Monthly Action Plans</span>
-                    </div>
-                </div>
+    <!-- ==================== PRICING ==================== -->
+    <section id="pricing">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Pricing</span>
+                <h2 class="section-title">Simple, transparent pricing.</h2>
+                <p class="section-subtitle">No contracts. No hidden fees. Cancel anytime.</p>
             </div>
-        </section>
 
-        <!-- ===================== SERVICES & PRICING TAB ===================== -->
-        <section id="services" class="tab-content">
-            <div class="founder-banner">
-                <h3>🎉 Founding Member Discount</h3>
-                <p>We are currently building our local portfolio. Get <strong>3 Months FREE</strong> and waived integration fees if you join today.</p>
+            <div class="founder-banner reveal" style="margin-top: 32px;">
+                <span class="badge">FOUNDING OFFER</span>
+                <p>We're building our local portfolio. Get <strong>3 months free</strong> and waived integration fees when you join today.</p>
             </div>
 
             <div class="pricing-grid">
-                <div class="price-card">
-                    <div class="tier-name">Sales Visibility</div>
+                <div class="price-card reveal reveal-delay-1">
                     <div class="tier-best-for">Best for: Getting your bearings</div>
-                    <div class="price">$99<span>/mo</span></div>
-                    <p class="tier-desc">A clear, organized view of where your business actually stands — no more guessing from raw POS exports.</p>
+                    <div class="tier-name">Sales Visibility</div>
+                    <div class="price-amount">$99<span> /mo</span></div>
+                    <p class="tier-desc">A clear, organized view of where your business actually stands.</p>
                     <ul class="features-list">
                         <li>Historical Data Focus</li>
                         <li>Customizable Dashboard Views</li>
                         <li>Sales by Category Breakdown</li>
-                        <li>Top & Bottom Item Tracking</li>
+                        <li>Top &amp; Bottom Item Tracking</li>
                         <li>Professional Monthly PDF Report</li>
                     </ul>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" class="cta-button" style="text-align: center; font-size: 1rem;">Get Started</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Get Started <span class="arrow">&rarr;</span></a>
                 </div>
 
-                <div class="price-card popular">
+                <div class="price-card popular reveal reveal-delay-2">
                     <div class="popular-tag">MOST POPULAR</div>
+                    <div class="tier-best-for">Best for: Smarter decisions monthly</div>
                     <div class="tier-name">Sales Intelligence</div>
-                    <div class="tier-best-for">Best for: Making smarter decisions monthly</div>
-                    <div class="price">$199<span>/mo</span></div>
-                    <p class="tier-desc">Real analysis with specific recommendations — not just data, but what to do with it.</p>
+                    <div class="price-amount">$199<span> /mo</span></div>
+                    <p class="tier-desc">Real analysis with specific recommendations &mdash; not just data, but what to do with it.</p>
                     <ul class="features-list">
-                        <li><strong>Includes everything in Tier 1</strong></li>
+                        <li><strong>Everything in Tier 1</strong></li>
                         <li>Monthly Executive Summary</li>
-                        <li>Chartr Insights (Deep Dive Analysis)</li>
-                        <li>Trend Discussion & Tracking</li>
-                        <li>Strategic Outlook & Recommendations</li>
+                        <li>Chartr Insights (Deep Dive)</li>
+                        <li>Trend Discussion &amp; Tracking</li>
+                        <li>Strategic Outlook &amp; Recommendations</li>
                         <li>Inventory Velocity Checks</li>
                     </ul>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" class="cta-button" style="text-align: center; font-size: 1rem;">Get Started</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Get Started <span class="arrow">&rarr;</span></a>
                 </div>
 
-                <div class="price-card">
+                <div class="price-card reveal reveal-delay-3">
+                    <div class="tier-best-for">Best for: Forecasting &amp; strategy</div>
                     <div class="tier-name">Business Mastery</div>
-                    <div class="tier-best-for">Best for: Forecasting & strategic planning</div>
-                    <div class="price">$399<span>/mo</span></div>
-                    <p class="tier-desc">Full partnership — forecasting, goal-setting, staffing models, and a monthly strategy call.</p>
+                    <div class="price-amount">$399<span> /mo</span></div>
+                    <p class="tier-desc">Full partnership &mdash; forecasting, goal-setting, staffing models, and a monthly strategy call.</p>
                     <ul class="features-list">
-                        <li><strong>Includes everything in Tiers 1 & 2</strong></li>
+                        <li><strong>Everything in Tiers 1 &amp; 2</strong></li>
                         <li>Data-Backed Forecasting Models</li>
                         <li>Staffing Needs Prediction</li>
                         <li>Custom Business Goal Setting</li>
                         <li>Monthly 1-Hour Strategy Call</li>
                         <li>Labor Optimization Analysis</li>
                     </ul>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" class="cta-button" style="text-align: center; font-size: 1rem;">Get Started</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Get Started <span class="arrow">&rarr;</span></a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===================== DASHBOARD TAB ===================== -->
-        <section id="dashboard" class="tab-content">
-            <div class="dashboard-container">
-                <h2 style="margin-bottom: 10px;">Live Interactive Sample</h2>
-                <p style="margin-bottom: 20px; color: var(--text-muted);">Explore a real-time example of the insights we provide. Click around to see how the data filters.</p>
-                
-                <div class="iframe-wrapper">
-                    <iframe src="https://lookerstudio.google.com/embed/reporting/e05fea28-ad62-4fe8-9fa2-24d6a862def8/page/p_sq94swa0yd" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <!-- ==================== DASHBOARD ==================== -->
+    <section id="dashboard">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Live Sample</span>
+                <h2 class="section-title">See what your data could look like.</h2>
+                <p class="section-subtitle">Explore a real interactive dashboard. Click around to see how the data filters.</p>
+            </div>
+
+            <div class="iframe-wrapper reveal reveal-delay-1">
+                <iframe src="https://lookerstudio.google.com/embed/reporting/e05fea28-ad62-4fe8-9fa2-24d6a862def8/page/p_sq94swa0yd" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq">
+        <div class="container">
+            <div class="reveal" style="text-align: center;">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Common Questions</h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What POS systems do you work with?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">We work with Square, Clover, Shopify, Toast, and most other modern POS systems. If your system can export a CSV or Excel file, we can work with it. No API connections or passwords needed.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How long until I see results?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Your first insights report is delivered within the first week of onboarding. Most clients start making data-backed changes within the first month and see measurable impact by month two.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        I'm not technical at all. Is this for me?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Absolutely. You don't need any technical skills. We handle all the analysis. You just send us your data export (we'll walk you through how) and we deliver clear, plain-English recommendations.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What makes Chartr different from just reading my POS dashboard?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Your POS dashboard shows you what happened. We tell you what to do about it. We connect patterns across your categories, seasons, and customer behavior to surface insights your dashboard can't &mdash; like which products to bundle, when to reorder, or where you're losing margin.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What does the &ldquo;3 Months Free&rdquo; offer include?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">As a founding member, you get your first three months of service at no cost plus waived integration fees. No contract &mdash; if after three months the insights aren't driving value, you walk away with nothing owed.</div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===================== CONTACT TAB ===================== -->
-        <section id="contact" class="tab-content">
-            <div class="contact-box">
-                <h2>Let's Clear the Fog</h2>
-                <p>Reach out today to see how data certainty can transform your operations.</p>
-                
-                <div class="contact-details">
-                    <p><strong>Kyle Poteete</strong></p>
-                    <p>Email: <a href="mailto:kylep@chartrconsulting.com">kylep@chartrconsulting.com</a></p>
-                    <p>Phone: 973.934.6399</p>
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-label">Get in Touch</span>
+                    <h3>Let's clear the fog.</h3>
+                    <p>Reach out to see how data certainty can transform your operations.</p>
+
+                    <div class="contact-detail">
+                        <div class="icon">&#128100;</div>
+                        <span><strong>Kyle Poteete</strong></span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon">&#9993;</div>
+                        <a href="mailto:kylep@chartrconsulting.com">kylep@chartrconsulting.com</a>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon">&#128222;</div>
+                        <a href="tel:9739346399">973.934.6399</a>
+                    </div>
                 </div>
 
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="cta-button">Fill Out Intake Form</a>
+                <div class="contact-cta reveal reveal-delay-1">
+                    <h3>Ready to start?</h3>
+                    <p>Fill out our quick intake form and we'll be in touch within 24 hours.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="btn-primary">Fill Out Intake Form <span class="arrow">&rarr;</span></a>
+                </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </section>
 
+    <!-- ==================== FOOTER ==================== -->
     <footer>
-        <p>&copy; 2026 Chartr Consulting. Strategic operation through data certainty.</p>
+        <div class="container">
+            <p>&copy; 2026 Chartr Consulting. Strategic operation through data certainty.</p>
+        </div>
     </footer>
 
     <script>
-        // Tab Switching Logic
-        function switchTab(tabId) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-
-            const buttons = document.querySelectorAll('.nav-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-
-            const buttonMap = { 
-                'home': 0, 
-                'about': 1, 
-                'services': 2, 
-                'dashboard': 3,
-                'contact': 4 
-            };
-            buttons[buttonMap[tabId]].classList.add('active');
-        }
-
-        // Dark Mode Logic
+        /* ---- Dark Mode ---- */
         function toggleTheme() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            
-            if (body.classList.contains('dark-mode')) {
-                localStorage.setItem('theme', 'dark');
-            } else {
-                localStorage.setItem('theme', 'light');
-            }
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
         }
 
-        // FAQ Accordion Logic
+        /* ---- FAQ Accordion ---- */
         function toggleFaq(button) {
             const item = button.parentElement;
             const isOpen = item.classList.contains('open');
-
-            // Close all others
             document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-
-            // Toggle the clicked one
-            if (!isOpen) {
-                item.classList.add('open');
-            }
+            if (!isOpen) item.classList.add('open');
         }
 
-        // Load Preference on Start
-        window.onload = function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.classList.add('dark-mode');
-            }
+        /* ---- Scroll Reveal (IntersectionObserver) ---- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ---- Close mobile menu on link click ---- */
+        document.querySelectorAll('.nav-links .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('open');
+            });
+        });
+
+        /* ---- Load saved theme ---- */
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
         }
     </script>
 </body>
