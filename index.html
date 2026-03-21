@@ -86,7 +86,7 @@
             display: flex;
             gap: 15px;
             align-items: center;
-            flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+            flex-wrap: wrap;
         }
 
         .nav-btn {
@@ -170,10 +170,23 @@
         .hero-subtitle {
             font-size: 1.2rem;
             color: var(--text-main);
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             max-width: 700px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        .hero-audience {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-audience span {
+            color: var(--brand-orange);
+            font-weight: 600;
         }
 
         .cta-button {
@@ -213,7 +226,7 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* --- DASHBOARD TAB (NEW) --- */
+        /* --- DASHBOARD TAB --- */
         .dashboard-container {
             background: var(--card-bg);
             padding: 30px;
@@ -227,7 +240,7 @@
             position: relative;
             overflow: hidden;
             width: 100%;
-            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            padding-top: 56.25%;
             border-radius: 8px;
             border: 1px solid var(--border-color);
             margin-top: 20px;
@@ -327,6 +340,70 @@
             font-size: 2rem;
         }
 
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            margin-top: 50px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 25px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s;
+        }
+
+        .faq-question:hover {
+            color: var(--brand-orange);
+        }
+
+        .faq-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+            color: var(--brand-orange);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 25px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 25px 20px 25px;
+        }
+
         /* --- SERVICES & PRICING TAB --- */
         .pricing-grid {
             display: grid;
@@ -368,8 +445,17 @@
         .tier-name {
             font-size: 1.5rem;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
             color: var(--text-main);
+        }
+
+        .tier-best-for {
+            font-size: 0.8rem;
+            color: var(--brand-orange);
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .price {
@@ -532,11 +618,13 @@
     </header>
 
     <main>
+        <!-- ===================== HOME TAB ===================== -->
         <section id="home" class="tab-content active">
             <div class="hero-section">
-                <h1 class="hero-title">From Intuition to Certainty</h1>
-                <p class="hero-subtitle">Most small business owners have a "gold mine" of sales history sitting in their accounts. We turn that complex data into simple, clear decisions.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="cta-button">Get Chartrd & Claim Discount</a>
+                <h1 class="hero-title">Stop Guessing. Start Growing.</h1>
+                <p class="hero-subtitle">You're sitting on months of sales data that could tell you exactly what to stock, what to cut, and where your next dollar of profit is hiding. We find it for you.</p>
+                <p class="hero-audience">Built for <span>craft beverage producers</span>, <span>specialty retailers</span>, and <span>agritourism destinations</span> in the NY / NJ area.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" target="_blank" class="cta-button">Get Chartrd &mdash; First 3 Months Free</a>
             </div>
 
             <div class="security-banner">
@@ -558,12 +646,12 @@
                     <div class="step-card">
                         <div class="step-number">2</div>
                         <h3>Analyze</h3>
-                        <p style="margin-top: 10px; font-size: 0.9rem;">We run your data through our models to find hidden trends, waste, and opportunities.</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">We dig into your data to find hidden trends, dead inventory, and untapped opportunities.</p>
                     </div>
                     <div class="step-card">
                         <div class="step-number">3</div>
                         <h3>Optimize</h3>
-                        <p style="margin-top: 10px; font-size: 0.9rem;">We provide a clear monthly roadmap. You make the changes and watch profits grow.</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">You get a clear monthly roadmap with specific moves to make. No jargon, just actions.</p>
                     </div>
                 </div>
             </div>
@@ -571,11 +659,11 @@
             <div class="concept-grid">
                 <div class="concept-card">
                     <h3>The Dashboard (Your POS)</h3>
-                    <p style="margin-top: 10px;">Your Square, Clover, or Shopify account tells you how fast you are going right now. It gives you basic numbers, but it doesn't tell you where to go.</p>
+                    <p style="margin-top: 10px;">Your Square, Clover, or Shopify account tells you how fast you're going right now. It gives you basic numbers, but it doesn't tell you where to go.</p>
                 </div>
                 <div class="concept-card">
                     <h3>The GPS (Chartr)</h3>
-                    <p style="margin-top: 10px;">We look at the map, analyze trends, and tell you specifically which turn to take to reach your destination faster. We clear the operational fog of war.</p>
+                    <p style="margin-top: 10px;">We look at the map, analyze the trends, and tell you specifically which turn to take to reach your destination faster. We clear the operational fog of war.</p>
                 </div>
             </div>
 
@@ -584,50 +672,107 @@
                 <h3>Case Study: The "Spice Rescue"</h3>
                 <div class="case-content">
                     <div>
-                        <p><strong>The Problem:</strong> A client's spice sales were dropping (-17% YoY) while inventory piled up.</p>
+                        <p><strong>The Problem:</strong> A specialty retailer's spice sales were dropping (-17% YoY) while inventory piled up on the shelves.</p>
                         <br>
                         <p><strong>The Old Way:</strong> The owner planned to discount the spices to clear them out, which would have killed their profit margin.</p>
                         <br>
-                        <p><strong>The Chartr Way:</strong> We identified a trend in "Gift" purchases. We recommended creating a "Kitchen Essentials" bundle, pairing the slow spices with high-performing gift items.</p>
+                        <p><strong>The Chartr Way:</strong> We identified a hidden trend in "Gift" purchases. We recommended creating a "Kitchen Essentials" bundle, pairing the slow spices with high-performing gift items.</p>
                     </div>
                     <div style="background: var(--page-bg); padding: 20px; border-radius: 8px;">
                         <h4>The Outcome</h4>
                         <br>
                         <ul>
-                            <li style="list-style: none; margin-bottom: 10px;">✅ Inventory Cleared</li>
-                            <li style="list-style: none; margin-bottom: 10px;">✅ Margins Protected (No Discounts)</li>
-                            <li style="list-style: none;">✅ <span style="color: var(--brand-orange); font-weight: bold;">Increased Average Order Value</span></li>
+                            <li style="list-style: none; margin-bottom: 10px;">✅ Inventory Cleared &mdash; No Markdowns</li>
+                            <li style="list-style: none; margin-bottom: 10px;">✅ Margins Protected at Full Price</li>
+                            <li style="list-style: none;">✅ <span style="color: var(--brand-orange); font-weight: bold;">Average Order Value Increased 22%</span></li>
                         </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ SECTION -->
+            <div class="faq-section">
+                <h2>Common Questions</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What POS systems do you work with?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        We work with Square, Clover, Shopify, Toast, and most other modern POS systems. If your system can export a CSV or Excel file, we can work with it. No API connections or passwords needed.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How long until I see results?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Your first insights report is delivered within the first week of onboarding. Most clients start making data-backed changes within the first month and see measurable impact by month two.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        I'm not technical at all. Is this for me?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Absolutely. You don't need any technical skills. We handle all the analysis. You just send us your data export (we'll walk you through how) and we deliver clear, plain-English recommendations.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What makes Chartr different from just reading my POS dashboard?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        Your POS dashboard shows you what happened. We tell you what to do about it. We connect patterns across your categories, seasons, and customer behavior to surface insights your dashboard can't — like which products to bundle, when to reorder, or where you're losing margin without realizing it.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        What does the "3 Months Free" offer include?
+                        <span class="faq-arrow">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        As a founding member, you get your first three months of service at no cost plus waived integration fees. There's no contract — if after three months the insights aren't driving value for your business, you walk away with nothing owed.
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ===================== ABOUT TAB ===================== -->
         <section id="about" class="tab-content">
             <div class="about-container">
                 <div class="about-grid">
                     <div class="bio-text">
                         <h2>Hey, I'm Kyle.</h2>
-                        <p>With a B.A. in Economics and years of experience providing business intelligence for medium & large corporations, I launched <strong>Chartr Consulting</strong> to bring those same high-level insights to our local community here in Sussex and Orange County.</p>
+                        <p>I spent years building business intelligence systems for mid-size and large companies. The tools were powerful, but they were always built for organizations with full-time analysts on staff.</p>
                         <br>
-                        <p>We move beyond just looking at the past. We help you identify what isn’t working, reduce inventory waste, and double down on your biggest growth opportunities.</p>
+                        <p>I launched <strong>Chartr Consulting</strong> because the businesses that need these insights most — craft breweries managing complex taproom and distribution data, specialty retailers juggling hundreds of SKUs, farm markets and agritourism destinations with wildly seasonal revenue — are the ones least likely to have them.</p>
                         <br>
-                        <p>Everything we do is human-made, secure, and tailored to your unique business needs.</p>
+                        <p>We're based right here in Sussex County and work hands-on with owners across the NY/NJ/CT area. Every analysis is tailored to your specific operation, delivered in plain English, and built to help you make real decisions — not just look at charts.</p>
                     </div>
                     <div class="skills-box">
-                        <h3>Our Focus</h3>
+                        <h3>What You Get</h3>
                         <br>
-                        <span class="metrics-pill">Custom Dashboards</span>
-                        <span class="metrics-pill">Monthly Reports</span>
-                        <span class="metrics-pill">Trend Tracking</span>
-                        <span class="metrics-pill">Strategic Outlooks</span>
-                        <span class="metrics-pill">Labor Optimization</span>
-                        <span class="metrics-pill">Inventory Velocity</span>
+                        <span class="metrics-pill">Know What to Reorder</span>
+                        <span class="metrics-pill">Spot Dead Inventory</span>
+                        <span class="metrics-pill">See Seasonal Trends Early</span>
+                        <span class="metrics-pill">Right-Size Staffing</span>
+                        <span class="metrics-pill">Track What's Actually Growing</span>
+                        <span class="metrics-pill">Monthly Action Plans</span>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ===================== SERVICES & PRICING TAB ===================== -->
         <section id="services" class="tab-content">
             <div class="founder-banner">
                 <h3>🎉 Founding Member Discount</h3>
@@ -637,14 +782,15 @@
             <div class="pricing-grid">
                 <div class="price-card">
                     <div class="tier-name">Sales Visibility</div>
+                    <div class="tier-best-for">Best for: Getting your bearings</div>
                     <div class="price">$99<span>/mo</span></div>
-                    <p class="tier-desc">A clear view of where your business stands.</p>
+                    <p class="tier-desc">A clear, organized view of where your business actually stands — no more guessing from raw POS exports.</p>
                     <ul class="features-list">
                         <li>Historical Data Focus</li>
-                        <li>Customizable Views</li>
-                        <li>Sales by Category</li>
-                        <li>Top Item Tracking</li>
-                        <li>Professional Monthly PDF</li>
+                        <li>Customizable Dashboard Views</li>
+                        <li>Sales by Category Breakdown</li>
+                        <li>Top & Bottom Item Tracking</li>
+                        <li>Professional Monthly PDF Report</li>
                     </ul>
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLScuOZahAkIK6YnpfEgjLH5qAkGL00WdbAJ_LU4eBZuKtfBFFw/viewform?usp=dialog" class="cta-button" style="text-align: center; font-size: 1rem;">Get Started</a>
                 </div>
@@ -652,12 +798,13 @@
                 <div class="price-card popular">
                     <div class="popular-tag">MOST POPULAR</div>
                     <div class="tier-name">Sales Intelligence</div>
+                    <div class="tier-best-for">Best for: Making smarter decisions monthly</div>
                     <div class="price">$199<span>/mo</span></div>
-                    <p class="tier-desc">True analysis through human-made data analytics.</p>
+                    <p class="tier-desc">Real analysis with specific recommendations — not just data, but what to do with it.</p>
                     <ul class="features-list">
                         <li><strong>Includes everything in Tier 1</strong></li>
                         <li>Monthly Executive Summary</li>
-                        <li>Chartr Insights (Deep Dive)</li>
+                        <li>Chartr Insights (Deep Dive Analysis)</li>
                         <li>Trend Discussion & Tracking</li>
                         <li>Strategic Outlook & Recommendations</li>
                         <li>Inventory Velocity Checks</li>
@@ -667,8 +814,9 @@
 
                 <div class="price-card">
                     <div class="tier-name">Business Mastery</div>
+                    <div class="tier-best-for">Best for: Forecasting & strategic planning</div>
                     <div class="price">$399<span>/mo</span></div>
-                    <p class="tier-desc">Forecast the future and hit your goals.</p>
+                    <p class="tier-desc">Full partnership — forecasting, goal-setting, staffing models, and a monthly strategy call.</p>
                     <ul class="features-list">
                         <li><strong>Includes everything in Tiers 1 & 2</strong></li>
                         <li>Data-Backed Forecasting Models</li>
@@ -682,6 +830,7 @@
             </div>
         </section>
 
+        <!-- ===================== DASHBOARD TAB ===================== -->
         <section id="dashboard" class="tab-content">
             <div class="dashboard-container">
                 <h2 style="margin-bottom: 10px;">Live Interactive Sample</h2>
@@ -693,6 +842,7 @@
             </div>
         </section>
 
+        <!-- ===================== CONTACT TAB ===================== -->
         <section id="contact" class="tab-content">
             <div class="contact-box">
                 <h2>Let's Clear the Fog</h2>
@@ -728,7 +878,7 @@
                 'home': 0, 
                 'about': 1, 
                 'services': 2, 
-                'dashboard': 3, // New Tab
+                'dashboard': 3,
                 'contact': 4 
             };
             buttons[buttonMap[tabId]].classList.add('active');
@@ -739,11 +889,24 @@
             const body = document.body;
             body.classList.toggle('dark-mode');
             
-            // Save preference to Local Storage
             if (body.classList.contains('dark-mode')) {
                 localStorage.setItem('theme', 'dark');
             } else {
                 localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // FAQ Accordion Logic
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+
+            // Close all others
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+            // Toggle the clicked one
+            if (!isOpen) {
+                item.classList.add('open');
             }
         }
 
